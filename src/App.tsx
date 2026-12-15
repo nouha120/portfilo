@@ -70,15 +70,13 @@ const projects = [
   },
   {
     name: "PhishGuard LLM",
-    desc: "An AI-powered phishing analysis project exploring email classification, social-engineering detection and evidence-based explanations through NLP, machine learning and LLMs.",
-    tags: ["LLM", "NLP", "Machine Learning", "Cybersecurity"],
+    desc: "PhishGuard detects phishing and spam, then uses a local LLM to explain which parts of an email support the prediction.",
+    tags: ["Python", "Scikit-learn", "PyTorch", "Hugging Face", "DistilBERT", "TF-IDF", "Linear SVM", "Ollama", "FastAPI", "Streamlit", "Explainable AI", "NLP"],
     points: [
-      "Planned: prepare a labelled phishing and legitimate email dataset",
-      "Planned: establish a text-classification baseline",
-      "Planned: explore LLM explanations grounded in email content",
-      "Planned: evaluate precision, recall and false positives on held-out emails",
+      "Integrated Ollama to explain predictions using evidence from each email.",
+      "Built a FastAPI inference service and an interactive Streamlit security dashboard.",
     ],
-    status: "Planned / In Progress",
+    status: "Completed",
   },
 ];
 

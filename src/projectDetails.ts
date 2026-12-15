@@ -19,12 +19,20 @@ export interface ProjectEvidence {
 
 export const projectDetails: Record<string, ProjectEvidence> = {
   "PhishGuard LLM": {
-    repositoryUrl: "",
+    repositoryUrl: "https://github.com/nouha120/PhishGuard-LLM.git",
     demoUrl: "",
     screenshots: [],
-    challenge: "Planned focus: recognising misleading language while keeping false positives low and preventing untrusted email text from steering LLM instructions.",
-    outcome: "Just started: defining the dataset, baseline and evaluation plan. No trained model, deployed demo or measured results are available yet.",
-    metrics: [],
+    challenge: "Detect phishing and spam while minimizing false positives, making predictions understandable and reducing the risk of prompt injection when an LLM analyzes untrusted email content.",
+    outcome: "I evaluated Linear SVM and DistilBERT on 12,284 test emails. TF-IDF with Linear SVM achieved 99.26% accuracy. The completed system combines NLP, machine learning and explainable AI with a local LLM.",
+    metrics: [
+      { label: "Accuracy", value: "99.26%", context: "12,284 test emails" },
+      { label: "Precision", value: "99.20%", context: "12,284 test emails" },
+      { label: "Recall", value: "99.37%", context: "12,284 test emails" },
+      { label: "F1 Score", value: "99.29%", context: "12,284 test emails" },
+      { label: "False Positive Rate", value: "0.87%", context: "12,284 test emails" },
+      { label: "Emails in Dataset", value: "81,888", context: "Full dataset" },
+      { label: "Inference per Email", value: "0.46 ms", context: "Inference time" },
+    ],
   },
   "SentinelAI — Network Intrusion Detection": {
     repositoryUrl: "https://github.com/nouha120/SentinelAI",

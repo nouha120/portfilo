@@ -4,7 +4,6 @@ import { ArrowUpRight, ChevronDown, Github, X } from "lucide-react";
 import { translate, type Language } from "./i18n";
 import { projectDetails, type ProjectScreenshot } from "./projectDetails";
 import SentinelProjectDetails from "./SentinelProjectDetails";
-import PhishGuardProjectDetails from "./PhishGuardProjectDetails";
 import LightwayProjectDetails from "./LightwayProjectDetails";
 
 interface Project {
@@ -60,7 +59,7 @@ export default function ProjectCard({ project, language, index = 0 }: { project:
       <summary><span className="when-collapsed">{t("See more")}</span><span className="when-expanded">{t("See less")}</span><ChevronDown size={17} /></summary>
       <div className="work-notes">
       {screenshots.length > 0 && <ScreenshotGallery images={screenshots} language={language} onSelect={image => { setSelected(image); dialog.current?.showModal(); }} onError={src => setFailedImages(previous => [...previous, src])} />}
-      {project.name.startsWith("Lightway") ? <LightwayProjectDetails language={language} /> : project.name === "PhishGuard LLM" ? <PhishGuardProjectDetails language={language} /> : hybrid && language !== "en" ? <SentinelProjectDetails language={language} /> : <>
+      {project.name.startsWith("Lightway") ? <LightwayProjectDetails language={language} /> : hybrid && language !== "en" ? <SentinelProjectDetails language={language} /> : <>
       <div className="work-outcome"><h4>{t("Outcome")}</h4><p>{t(evidence?.outcome ?? project.desc)}</p></div>
       {evidence?.metrics.length ? <dl className="work-metrics">{evidence.metrics.map(metric => <div key={metric.label}><dt>{t(metric.label)}</dt><dd>{metric.value}<small>{t(metric.context)}</small></dd></div>)}</dl> : <p className="work-metrics-note">{t(evidence?.evaluationNote ?? (project.status === "Completed" ? "Measured scores have not been shared here yet." : "Benchmarks pending while the project is in development."))}</p>}
       <div className="work-contribution">{!hybrid && <><h4>{t(evidence?.sections ? "Work completed" : "My contribution")}</h4><ul>{project.points.map(point => <li key={point}>{t(point)}</li>)}</ul></>}{evidence?.sections?.map(section => <div key={section.title}><h4>{t(section.title)}</h4><ul>{section.items.map(item => <li key={item}>{t(item)}</li>)}</ul></div>)}{evidence?.challenge && <><h4>{t("The challenge")}</h4><p>{t(evidence.challenge)}</p></>}</div>

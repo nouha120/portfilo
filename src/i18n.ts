@@ -3,6 +3,21 @@ export type Theme = "dark" | "light" | "system";
 
 // English copy is the stable key; technology and organization names stay unchanged.
 export const translations: Record<string, [string, string]> = {
+  "PhishGuard detects phishing and spam, then uses a local LLM to explain which parts of an email support the prediction.": ["PhishGuard détecte le phishing et le spam. Un LLM local explique ensuite quels passages du message justifient la prédiction.", "يكشف PhishGuard رسائل التصيد والبريد المزعج، ثم يوضح نموذج لغوي محلي المقاطع التي تدعم التنبؤ."],
+  "Detect phishing and spam while minimizing false positives, making predictions understandable and reducing the risk of prompt injection when an LLM analyzes untrusted email content.": ["Détecter le phishing et le spam tout en limitant les faux positifs, en expliquant les prédictions et en réduisant le risque d’injection d’instructions lors de l’analyse de messages non fiables.", "كشف التصيد والبريد المزعج مع تقليل الإيجابيات الكاذبة وتفسير التنبؤات والحد من مخاطر حقن التعليمات عند تحليل رسائل غير موثوقة."],
+  "I evaluated Linear SVM and DistilBERT on 12,284 test emails. TF-IDF with Linear SVM achieved 99.26% accuracy. The completed system combines NLP, machine learning and explainable AI with a local LLM.": ["J’ai évalué le SVM linéaire et DistilBERT sur 12 284 e-mails de test. Le SVM linéaire avec TF-IDF a atteint 99,26 % d’exactitude. Le système final associe traitement du langage, apprentissage automatique, IA explicable et modèle de langage local.", "قيّمت Linear SVM وDistilBERT على 12,284 رسالة اختبار. حقق Linear SVM مع TF-IDF دقة بلغت 99.26%. يجمع النظام المكتمل بين معالجة اللغة الطبيعية وتعلم الآلة والذكاء الاصطناعي القابل للتفسير ونموذج لغوي محلي."],
+  "Integrated Ollama to explain predictions using evidence from each email.": ["Intégration d’Ollama pour expliquer les prédictions à partir du contenu de chaque e-mail.", "دمجت Ollama لتفسير التنبؤات استنادًا إلى محتوى كل رسالة."],
+  "Built a FastAPI inference service and an interactive Streamlit security dashboard.": ["Création d’un service d’inférence FastAPI et d’un tableau de bord interactif avec Streamlit.", "طورت خدمة استدلال باستخدام FastAPI ولوحة أمنية تفاعلية باستخدام Streamlit."],
+  "Accuracy": ["Exactitude", "الدقة الكلية"],
+  "Precision": ["Précision", "الإحكام"],
+  "Recall": ["Rappel", "الاستدعاء"],
+  "F1 Score": ["Score F1", "درجة F1"],
+  "False Positive Rate": ["Taux de faux positifs", "معدل الإيجابيات الكاذبة"],
+  "Emails in Dataset": ["E-mails du corpus", "إجمالي الرسائل"],
+  "Inference per Email": ["Inférence par e-mail", "زمن الاستدلال لكل رسالة"],
+  "12,284 test emails": ["12 284 e-mails de test", "12,284 رسالة اختبار"],
+  "Full dataset": ["Corpus complet", "مجموعة البيانات الكاملة"],
+  "Inference time": ["Temps d’inférence", "زمن الاستدلال"],
   "Express Recruiter Message": ["Message express recruteur", "رسالة سريعة من مسؤول التوظيف"],
   "Generates a pre-filled draft in your default email client with one click.": ["Générez un brouillon prérempli dans votre messagerie par défaut en un clic.", "أنشئ مسودة جاهزة في تطبيق البريد الافتراضي بنقرة واحدة."],
   "Your Name or Company": ["Votre nom ou entreprise", "اسمك أو شركتك"],
