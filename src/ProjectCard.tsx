@@ -22,7 +22,9 @@ function externalURL(value: string) {
 
 export default function ProjectCard({ project, language, index = 0 }: { project: Project; language: Language; index?: number }) {
   const t = (text: string) => translate(text, language);
-  const evidence = projectDetails[project.name];
+  const hybrid = project.name.startsWith("SentinelAI") && project.name.includes("Real-Time Hybrid");
+  const detailsKey = hybrid ? "SentinelAI — Hybrid AI-Based Network Intrusion Detection and Cross-Dataset Evaluation" : project.name;
+  const evidence = projectDetails[detailsKey];
   const dialog = useRef<HTMLDialogElement>(null);
   const card = useRef<HTMLElement>(null);
   const [selected, setSelected] = useState<ProjectScreenshot | null>(null);
@@ -48,7 +50,7 @@ export default function ProjectCard({ project, language, index = 0 }: { project:
     <div className="work-main">
       <div className="work-summary-content">
       <div className="work-identity"><p className="work-number"><span>{String(index + 1).padStart(2, "0")}</span> / {project.name.split(" — ")[0].toUpperCase()}</p><span className={project.status === "Completed" ? "work-status complete" : "work-status"}><span aria-hidden="true" />{t(project.status)}</span></div>
-      <h3>{t(project.name).replace(/^[^—]+—\s*/, "")}</h3>
+      <h3>{(language === "en" ? detailsKey : t(project.name)).replace(/^[^—]+—\s*/, "")}</h3>
       <p className="work-description">{t(project.desc)}</p>
       <div className="work-tags">{project.tags.map(tag => <span key={tag}>{t(tag)}</span>)}</div>
       <div className="work-links">{repository ? <a className="work-repository" href={repository} target="_blank" rel="noopener noreferrer"><Github size={17} />{t("View repository")}<ArrowUpRight size={16} /></a> : <span className="work-private">{t("Repository link not shared yet.")}</span>}{demo && <a href={demo} target="_blank" rel="noopener noreferrer">{t("Live demo")}<ArrowUpRight size={16} /></a>}</div>
@@ -58,10 +60,10 @@ export default function ProjectCard({ project, language, index = 0 }: { project:
       <summary><span className="when-collapsed">{t("See more")}</span><span className="when-expanded">{t("See less")}</span><ChevronDown size={17} /></summary>
       <div className="work-notes">
       {screenshots.length > 0 && <ScreenshotGallery images={screenshots} language={language} onSelect={image => { setSelected(image); dialog.current?.showModal(); }} onError={src => setFailedImages(previous => [...previous, src])} />}
-      {project.name.startsWith("Lightway") ? <LightwayProjectDetails language={language} /> : project.name === "PhishGuard LLM" ? <PhishGuardProjectDetails language={language} /> : /SentinelAI.*(?:Hybrid|AI-Powered) Intrusion Detection System/.test(project.name) ? <SentinelProjectDetails language={language} /> : <>
+      {project.name.startsWith("Lightway") ? <LightwayProjectDetails language={language} /> : project.name === "PhishGuard LLM" ? <PhishGuardProjectDetails language={language} /> : hybrid && language !== "en" ? <SentinelProjectDetails language={language} /> : <>
       <div className="work-outcome"><h4>{t("Outcome")}</h4><p>{t(evidence?.outcome ?? project.desc)}</p></div>
       {evidence?.metrics.length ? <dl className="work-metrics">{evidence.metrics.map(metric => <div key={metric.label}><dt>{t(metric.label)}</dt><dd>{metric.value}<small>{t(metric.context)}</small></dd></div>)}</dl> : <p className="work-metrics-note">{t(evidence?.evaluationNote ?? (project.status === "Completed" ? "Measured scores have not been shared here yet." : "Benchmarks pending while the project is in development."))}</p>}
-      <div className="work-contribution"><h4>{t(evidence?.sections ? "Work completed" : "My contribution")}</h4><ul>{project.points.map(point => <li key={point}>{t(point)}</li>)}</ul>{evidence?.sections?.map(section => <div key={section.title}><h4>{t(section.title)}</h4><ul>{section.items.map(item => <li key={item}>{t(item)}</li>)}</ul></div>)}{evidence?.challenge && <><h4>{t("The challenge")}</h4><p>{t(evidence.challenge)}</p></>}</div>
+      <div className="work-contribution">{!hybrid && <><h4>{t(evidence?.sections ? "Work completed" : "My contribution")}</h4><ul>{project.points.map(point => <li key={point}>{t(point)}</li>)}</ul></>}{evidence?.sections?.map(section => <div key={section.title}><h4>{t(section.title)}</h4><ul>{section.items.map(item => <li key={item}>{t(item)}</li>)}</ul></div>)}{evidence?.challenge && <><h4>{t("The challenge")}</h4><p>{t(evidence.challenge)}</p></>}</div>
       </>}
     </div>
 

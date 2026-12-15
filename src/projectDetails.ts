@@ -39,28 +39,50 @@ export const projectDetails: Record<string, ProjectEvidence> = {
     outcome: "Offline NSL-KDD classification with Random Forest and Logistic Regression pipelines. Uploaded evaluation figures include official test-set ROC and confusion-matrix results, feature importance and validation threshold comparisons. This is not a real-time production detector.",
     metrics: [{ label: "ROC AUC", value: "0.96", context: "Random Forest · official test set · reported in the uploaded ROC figure" }],
   },
-  "SentinelAI — A Real-Time Hybrid Intrusion Detection System for Known and Unseen Cyberattacks": {
-    repositoryUrl: "https://github.com/nouha120/SentinelAI-A-Real-Time-Hybrid-Intrusion-Detection-System-for-Known-and-Unseen-Cyberattacks",
-    demoUrl: "",
-    screenshots: [],
-    evaluationNote: "Random Forest and XGBoost baselines have been evaluated. CNN, LSTM and CNN-LSTM validation and comparisons on consistent data splits are in progress; final benchmark scores are not published here yet.",
-    challenge: "Compare supervised and deep learning models using consistent data splits, then investigate whether anomaly detection can identify attack categories excluded from supervised training while keeping false alarms under control.",
-    outcome: "Under development, with offline AI experiments as the current focus. The objective is a modular intrusion detection prototype combining supervised models, anomaly detection and streaming technologies for security monitoring. The Kafka pipeline, API, dashboard and live traffic integration remain planned until implemented and tested.",
-    sections: [
-      { title: "Work in progress", items: [
-        "Finalizing and validating CNN, LSTM and CNN-LSTM experiments.",
-        "Comparing all models using consistent data splits and evaluation metrics.",
-        "Developing an Autoencoder-based anomaly detection component.",
-        "Designing experiments with attack categories excluded from supervised training.",
-      ] },
-      { title: "Planned features", items: [
-        "Apache Kafka streaming to transport network-flow events to the detection pipeline.",
-        "Automated inference to generate predictions and anomaly scores from incoming events.",
-        "A Flask API to expose detection results and manage security alerts.",
-        "A React dashboard for traffic statistics, attack categories, suspicious events and detection history.",
-        "Network-flow extraction and live monitoring after validating the streaming pipeline.",
-      ] },
-    ],
-    metrics: [],
-  },
+  "SentinelAI — Hybrid AI-Based Network Intrusion Detection and Cross-Dataset Evaluation": {
+  repositoryUrl: "https://github.com/nouha120/SentinelAI-A-Real-Time-Hybrid-Intrusion-Detection-System-for-Known-and-Unseen-Cyberattacks",
+  demoUrl: "",
+  screenshots: [],
+  evaluationNote:
+    "Selected CIC-IDS2018 files were evaluated using a separate 77-feature XGBoost model. Attack recall reached 33.69% on DoS1 traffic and 0.10% on brute-force traffic, revealing substantial external generalization limitations. Independent internal benchmarking and consistent model comparisons remain under review.",
+  challenge:
+    "Evaluate supervised classification, deep learning and anomaly detection for network intrusion detection, while addressing class imbalance, data-quality issues, feature compatibility and reliable evaluation across datasets.",
+  outcome:
+    "Developed an offline research prototype with model experiments, an experimental Isolation Forest hybrid detection framework and an interactive Streamlit dashboard supporting CSV and Parquet files. External testing exposed significant missed-attack rates, motivating further investigation into preprocessing compatibility and cross-dataset generalization. Real-time monitoring and automated responses remain future work.",
+  sections: [
+    {
+      title: "Implemented contributions",
+      items: [
+        "Exploratory analysis and preprocessing of CIC-IDS2017 network-flow data.",
+        "Detailed data-quality auditing, including negative-value analysis and class-imbalance assessment.",
+        "Random Forest and XGBoost classification experiments, alongside CNN, LSTM and CNN-LSTM implementations.",
+        "Isolation Forest anomaly detection and experimental hybrid decision policies.",
+        "A Streamlit dashboard for offline inference, traffic exploration, label-based evaluation and result export.",
+        "CSV and Parquet support with separate 78-feature and 77-feature model profiles.",
+        "Feature-name alignment and documented attack-label mappings for external evaluation.",
+        "External XGBoost evaluation on selected CIC-IDS2018 DoS and brute-force files.",
+      ],
+    },
+    {
+      title: "Ongoing research",
+      items: [
+        "Verifying the original held-out splits and documenting evaluation provenance.",
+        "Consolidating model comparisons using consistent splits and metrics.",
+        "Analysing missed attacks and false alarms across attack families.",
+        "Investigating feature compatibility and performance degradation on external data.",
+      ],
+    },
+    {
+      title: "Future directions",
+      items: [
+        "Explainable AI for interpreting model predictions.",
+        "Broader external validation and improved cross-dataset generalization.",
+        "Evaluation of hybrid detection against the supervised baseline.",
+        "Streaming ingestion, API integration and live network-flow monitoring.",
+        "Adaptive detection and controlled evaluation of automated responses.",
+      ],
+    },
+  ],
+  metrics: [],
+},
 };
