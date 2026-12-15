@@ -40,7 +40,7 @@ export const projectDetails: Record<string, ProjectEvidence> = {
     metrics: [{ label: "ROC AUC", value: "0.96", context: "Random Forest · official test set · reported in the uploaded ROC figure" }],
   },
   "SentinelAI — Hybrid AI-Based Network Intrusion Detection and Cross-Dataset Evaluation": {
-  repositoryUrl: "https://github.com/nouha120/SentinelAI-A-Real-Time-Hybrid-Intrusion-Detection-System-for-Known-and-Unseen-Cyberattacks",
+  repositoryUrl: "https://github.com/nouha120/SentinelAI-Hybrid-IDS",
   demoUrl: "",
   screenshots: [],
   evaluationNote:
